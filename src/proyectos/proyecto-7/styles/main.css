@@ -102,7 +102,123 @@ img {
 /* Botones de usuario */
 .usuario {
     display: flex;
+    align-items: center;
     gap: 10px;
+}
+
+.usuario__nombre {
+    color: var(--color-blanco);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.usuario__nombre strong {
+    color: var(--color-ambar);
+}
+
+/* Desplegable del usuario */
+.menu-usuario {
+    position: relative;
+}
+
+.menu-usuario summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s;
+}
+
+.menu-usuario summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Flecha que gira al abrir */
+.menu-usuario summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--color-ambar);
+    border-bottom: 2px solid var(--color-ambar);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s;
+}
+
+.menu-usuario[open] summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+}
+
+.menu-usuario summary:hover,
+.menu-usuario[open] summary {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.menu-usuario summary:focus-visible {
+    outline: 3px solid var(--color-ambar);
+    outline-offset: 2px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--color-ambar);
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-cobre);
+    color: var(--color-blanco);
+    font-weight: 700;
+}
+
+.menu-usuario__lista {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 190px;
+    list-style: none;
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(35, 0, 51, 0.25);
+}
+
+.menu-usuario__lista a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--color-texto);
+    font-size: 0.9rem;
+}
+
+.menu-usuario__lista a:hover,
+.menu-usuario__lista a:focus-visible {
+    background-color: var(--color-crema);
+    color: var(--color-oxido);
+    outline: none;
+}
+
+.menu-usuario__lista .menu-usuario__salir {
+    color: #b3261e;
+    border-top: 1px solid var(--color-crema);
+    border-radius: 0 0 8px 8px;
+    margin-top: 4px;
+}
+
+@media (max-width: 800px) {
+    /* En móvil solo el avatar; el nombre se oculta a la vista pero el lector de pantalla lo sigue leyendo */
+    .menu-usuario .usuario__nombre {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 .btn {
@@ -428,8 +544,56 @@ img {
 }
 
 /* Tarjetas como enlace + imagen real + etiqueta */
-a.tarjeta {
+a.tarjeta,
+.tarjeta__enlace {
     display: block;
+}
+
+/* Tarjeta en columna para que el botón quede siempre abajo aunque el texto sea más corto */
+article.tarjeta {
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta__enlace {
+    flex: 1;
+}
+
+.tarjeta__enlace:focus-visible {
+    outline: 3px solid var(--color-ambar);
+    outline-offset: -3px;
+}
+
+.tarjeta__carrito {
+    padding: 0 16px 16px;
+}
+
+.tarjeta__carrito .btn,
+.detalle__carrito .btn {
+    width: 100%;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.detalle__carrito {
+    margin: 20px 0;
+}
+
+.detalle__carrito .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+}
+
+.btn:disabled {
+    background-color: #e6d8c8;
+    border-color: #e6d8c8;
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 2px;
 }
 
 .tarjeta__imagen {
@@ -728,4 +892,166 @@ a.tarjeta {
     .editar__fila {
         grid-template-columns: 1fr;
     }
+}
+
+/* =====================================================
+   Login y registro
+   ===================================================== */
+.auth {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px;
+    background: linear-gradient(135deg, var(--color-crema) 0%, #f3e2cf 100%);
+}
+
+.auth__caja {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--color-blanco);
+    border-radius: 18px;
+    padding: 36px 32px;
+    box-shadow: 0 10px 30px rgba(35, 0, 51, 0.12);
+    border-top: 5px solid var(--color-ambar);
+}
+
+.auth__caja--ancha {
+    max-width: 640px;
+}
+
+.auth__caja h1 {
+    color: var(--color-granate);
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+.auth__subtitulo {
+    text-align: center;
+    color: var(--color-texto-suave);
+    margin-bottom: 28px;
+}
+
+.auth__subtitulo span {
+    color: var(--color-cobre);
+    font-weight: 700;
+}
+
+.auth__form {
+    display: grid;
+    gap: 18px;
+}
+
+.auth__form--doble {
+    grid-template-columns: 1fr 1fr;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo--completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-noche);
+}
+
+.campo .opcional,
+.campo small {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+.campo input {
+    padding: 11px 14px;
+    border: 2px solid #e6d8c8;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-texto);
+    background-color: var(--color-blanco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--color-ambar);
+    box-shadow: 0 0 0 4px rgba(215, 139, 63, 0.25);
+}
+
+/* Solo marca en rojo los campos ya tocados, no al cargar la página */
+.campo input:user-invalid {
+    border-color: #b3261e;
+}
+
+.auth__enviar {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.auth__enviar:focus-visible,
+.auth__pie a:focus-visible {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 3px;
+}
+
+.auth__pie {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+}
+
+.auth__pie a {
+    color: var(--color-oxido);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth__pie a:hover {
+    color: var(--color-granate);
+}
+
+@media (max-width: 600px) {
+    .auth__caja {
+        padding: 28px 20px;
+    }
+
+    .auth__form--doble {
+        grid-template-columns: 1fr;
+    }
+}
+
+.auth__error {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-left: 4px solid #b3261e;
+    background-color: #fdecea;
+    color: #8c1d18;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.auth__exito {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-left: 4px solid #1e7a3c;
+    background-color: #e8f5ec;
+    color: #145a2b;
+    font-size: 0.9rem;
+    font-weight: 600;
 }

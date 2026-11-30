@@ -16,8 +16,13 @@
 
     if ($id) {
         $sql = "
-            SELECT p.*, c.Nombre AS Categoria, c.IdCategoria, t.Nombre AS Tipo, t.IdTipo,
-                   u.Nombre AS Vendedor, u.Ciudad
+            SELECT p.*, 
+            c.Nombre AS Categoria, 
+            c.IdCategoria, 
+            t.Nombre AS Tipo, 
+            t.IdTipo,       
+            u.Nombre AS Vendedor, 
+            u.Ciudad
             FROM Productos p
             JOIN Categorias c    ON c.IdCategoria = p.IdCategoria
             JOIN TiposProducto t ON t.IdTipo = c.IdTipo
@@ -134,11 +139,21 @@
                             <p class="detalle__aviso">Este producto ya se ha vendido.</p>
                         <?php endif; ?>
 
-                        <!-- Acciones (aún sin funcionalidad) -->
+                        <!-- Carrito: falta crear php/carrito_add.php -->
+                        <?php if ($prod['EstadoAnuncio'] === 'disponible'): ?>
+                            <form class="detalle__carrito" action="./php/carrito_add.php" method="post">
+                                <input type="hidden" name="id" value="<?= $prod['IdProducto'] ?>">
+                                <button type="submit" class="btn btn--relleno">Añadir al carrito</button>
+                            </form>
+                        <?php endif; ?>
+
+                        <!-- Editar y eliminar: solo el dueño del anuncio -->
+                        <?php if (($_SESSION["usuario"]["id"] ?? null) == $prod["IdUsuario"]): ?>
                         <div class="detalle__acciones">
                             <a href="./edit_producto.php?id=<?=$prod["IdProducto"]?>" class="detalle__accion" aria-label="Editar producto" title="Editar">&#9998;</a>
                             <a href="./php/delete_prod.php?id=<?=$prod["IdProducto"]?>" class="detalle__accion detalle__accion--eliminar" aria-label="Eliminar producto" title="Eliminar">&#10005;</a>
                         </div>
+                        <?php endif; ?>
                     </section>
                 </div>
             <?php endif; ?>

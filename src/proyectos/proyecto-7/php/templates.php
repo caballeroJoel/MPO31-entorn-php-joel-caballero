@@ -1,6 +1,34 @@
 <?php
+    // Todas las páginas incluyen este archivo antes de imprimir nada, así que aquí arranca la sesión
+    if (session_status() === PHP_SESSION_NONE) session_start();
 
     function displayHeader() {
+        if (isset($_SESSION["usuario"])) {
+            $nombre = htmlspecialchars($_SESSION["usuario"]["nombre"]);
+            // Sin avatar en la BD: círculo con la inicial
+            $avatar = empty($_SESSION["usuario"]["avatar"])
+                ? "<span class='avatar' aria-hidden='true'>" . htmlspecialchars(mb_strtoupper(mb_substr($_SESSION["usuario"]["nombre"], 0, 1))) . "</span>"
+                : "<img class='avatar' src='" . htmlspecialchars($_SESSION["usuario"]["avatar"]) . "' alt=''>";
+            $usuario = "
+                <details class='menu-usuario'>
+                    <summary>
+                        $avatar
+                        <span class='usuario__nombre'>Hola, <strong>$nombre</strong></span>
+                    </summary>
+                    <ul class='menu-usuario__lista'>
+                        <li><a href='./usuario.php'>Mi perfil</a></li>
+                        <li><a href='./carrito.php'>Mi carrito</a></li>
+                        <li><a href='./php/logout.php' class='menu-usuario__salir'>Cerrar sesión</a></li>
+                    </ul>
+                </details>
+            ";
+        } else {
+            $usuario = "
+                <a href='./login.php' class='btn btn--borde'>Iniciar sesión</a>
+                <a href='./registro.php' class='btn btn--relleno'>Registrarse</a>
+            ";
+        }
+
         return "
             <header class='header'>
                 <div class='header__contenedor'>
@@ -11,10 +39,7 @@
                         <button type='submit'>Buscar</button>
                     </form>
 
-                    <nav class='usuario'>
-                        <a href='#' class='btn btn--borde'>Iniciar sesión</a>
-                        <a href='#' class='btn btn--relleno'>Registrarse</a>
-                    </nav>
+                    <nav class='usuario' aria-label='Cuenta'>$usuario</nav>
                 </div>
             </header>
         ";

@@ -2,6 +2,10 @@
 //  Filtros: la categoría depende del tipo de producto
 // =====================================================
 document.addEventListener('DOMContentLoaded', () => {
+    // Cambiar el orden recarga la lista al momento (sin JS se aplica con "Aplicar filtros")
+    const selectOrden = document.getElementById('orden');
+    if (selectOrden) selectOrden.addEventListener('change', () => selectOrden.form.submit());
+
     const selectTipo = document.getElementById('tipo');
     const selectCategoria = document.getElementById('categoria');
 

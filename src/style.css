@@ -1,0 +1,121 @@
+/* Colores con contraste AA o superior sobre su fondo; modo oscuro automático. */
+:root {
+    color-scheme: light dark;
+    --fondo: #f5f6f8;
+    --tarjeta: #ffffff;
+    --texto: #1c1e21;
+    --suave: #555a61;
+    --acento: #0b57d0;
+    --borde: #d5d8dd;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #16181b;
+        --tarjeta: #212429;
+        --texto: #eceef1;
+        --suave: #a9afb7;
+        --acento: #8ab4f8;
+        --borde: #353a41;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+
+nav { display: flex; gap: 0.5rem; }
+
+nav a {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    text-decoration: none;
+}
+
+nav a:hover { border-color: var(--acento); color: var(--acento); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1rem 2rem 3rem; }
+
+section { scroll-margin-top: 5rem; } /* que el header fijo no tape el título al saltar */
+
+h2 {
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 3px solid var(--acento);
+    display: inline-block;
+}
+
+.rejilla {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.tarjeta h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    text-transform: capitalize;
+}
+
+.tarjeta ul { list-style: none; padding: 0; margin: 0; }
+
+.tarjeta a {
+    display: block;
+    padding: 0.35rem 0.5rem;
+    margin: 0 -0.5rem;
+    border-radius: 6px;
+    color: var(--acento);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tarjeta a:hover { background: var(--fondo); }
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 600px) {
+    header, main { padding-left: 1rem; padding-right: 1rem; }
+}

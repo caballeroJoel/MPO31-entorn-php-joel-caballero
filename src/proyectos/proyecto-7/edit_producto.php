@@ -30,6 +30,11 @@
         $prod = $stmt->fetch();
     }
 
+    // Solo el dueño puede editar: si no lo es, se trata como si el producto no existiera
+    if ($prod && ($_SESSION["usuario"]["id"] ?? null) != $prod["IdUsuario"]) {
+        $prod = false;
+    }
+
     $errores = [];
 
     if ($prod && $_SERVER["REQUEST_METHOD"] == "POST") {
