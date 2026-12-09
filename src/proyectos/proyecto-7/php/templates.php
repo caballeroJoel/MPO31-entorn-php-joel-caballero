@@ -1,6 +1,5 @@
 <?php
-    // Todas las páginas incluyen este archivo antes de imprimir nada, así que aquí arranca la sesión
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    session_start();
 
     function displayHeader() {
         if (isset($_SESSION["usuario"])) {
@@ -9,6 +8,9 @@
             $avatar = empty($_SESSION["usuario"]["avatar"])
                 ? "<span class='avatar' aria-hidden='true'>" . htmlspecialchars(mb_strtoupper(mb_substr($_SESSION["usuario"]["nombre"], 0, 1))) . "</span>"
                 : "<img class='avatar' src='" . htmlspecialchars($_SESSION["usuario"]["avatar"]) . "' alt=''>";
+
+            $administrador = $_SESSION["usuario"]["rol"] === "admin" ? "<li><a href='./backoffice.php'>Panel de administración</a></li>" : "";
+
             $usuario = "
                 <details class='menu-usuario'>
                     <summary>
@@ -18,6 +20,7 @@
                     <ul class='menu-usuario__lista'>
                         <li><a href='./usuario.php'>Mi perfil</a></li>
                         <li><a href='./carrito.php'>Mi carrito</a></li>
+                        $administrador
                         <li><a href='./php/logout.php' class='menu-usuario__salir'>Cerrar sesión</a></li>
                     </ul>
                 </details>

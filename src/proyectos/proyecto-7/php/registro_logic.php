@@ -11,15 +11,14 @@
         exit;
     }
 
-    // trim + null si viene vacío (los opcionales se guardan como NULL)
     $campos = ["nombre", "apellido", "email", "passwd", "passwd2", "fecha_nacimiento", "telefono", "ciudad", "codigo_postal"];
     $d = [];
+
     foreach ($campos as $c) {
         $v = trim($_POST[$c] ?? "");
         $d[$c] = $v === "" ? null : $v;
     }
 
-    // Validación en servidor: el required/minlength del HTML se puede saltar
     if (!$d["nombre"] || !$d["apellido"] || !$d["email"] || !$d["passwd"] || !$d["fecha_nacimiento"]) volver("campos");
     if (!filter_var($d["email"], FILTER_VALIDATE_EMAIL)) volver("email");
     if (strlen($d["passwd"]) < 8) volver("passwd");
@@ -43,7 +42,7 @@
             "cp"       => $d["codigo_postal"]
         ]);
     } catch (PDOException $e) {
-        // 23000 = viola el UNIQUE de Email
+        // Cuando devuelve qeu ya existe un usuario con ese email, el código de error es 23000
         if ($e->getCode() === "23000") volver("existe");
         throw $e;
     }

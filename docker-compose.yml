@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: resell_db
-      MYSQL_USER: <
+      MYSQL_USER: resell_user
       MYSQL_PASSWORD: passwd123
       MYSQL_ROOT_PASSWORD: root
     ports:
