@@ -46,6 +46,16 @@
     function e($texto) {
         return htmlspecialchars($texto ?? '');
     }
+
+    $query = querys('last-4-filtrada');
+    $stmt = $pdo->prepare($query);
+    $stmt->execute([
+        'idcategoria' => $prod['Categoria'],
+        'idtipo' => $prod['Tipo']
+    ]);
+    $rela = $stmt->fetchAll();
+    // disArray($prod);
+    // disArray($rela);
 ?>
 
 <!DOCTYPE html>
@@ -154,6 +164,62 @@
                             <a href="./php/delete_prod.php?id=<?=$prod["IdProducto"]?>" class="detalle__accion detalle__accion--eliminar" aria-label="Eliminar producto" title="Eliminar">&#10005;</a>
                         </div>
                         <?php endif; ?>
+                    </section>
+                    <section class="productos">
+                        <h2>Productos relacionados</h2>
+
+                        <div class="productos__grid">
+
+                            <?php
+                                foreach ($rela as $producto) {
+                                    ?>
+                                        <a href="detalle_producto.php?id=<?= $producto["IdProducto"] ?>" class="tarjeta">
+                                            <div class="tarjeta__imagen">
+                                                <img src="<?= $producto["ruta"] ?>" alt="<?= $producto["Nombre"] ?>">
+                                            </div>
+                                            <div class="tarjeta__info">
+                                                <h3 class="tarjeta__titulo"><?= $producto["Nombre"] ?></h3>
+                                                <p class="tarjeta__estado">Como nuevo</p>
+                                                <p class="tarjeta__precio"><?= $producto["Precio"] ?> €</p>
+                                            </div>
+                                        </a>
+                                    <?php
+                                }
+                            ?>
+                            <!-- <article class="tarjeta">
+                                <div class="tarjeta__imagen">🎮</div>
+                                <div class="tarjeta__info">
+                                    <h3 class="tarjeta__titulo">Consola retro</h3>
+                                    <p class="tarjeta__estado">Como nuevo</p>
+                                    <p class="tarjeta__precio">60,00 €</p>
+                                </div>
+                            </article>
+                            
+                            <article class="tarjeta">
+                                <div class="tarjeta__imagen">👟</div>
+                                <div class="tarjeta__info">
+                                    <h3 class="tarjeta__titulo">Zapatillas deportivas</h3>
+                                    <p class="tarjeta__estado">Como nuevo</p>
+                                    <p class="tarjeta__precio">45,00 €</p>
+                                </div>
+                            </article>
+                            <article class="tarjeta">
+                                <div class="tarjeta__imagen">🎧</div>
+                                <div class="tarjeta__info">
+                                    <h3 class="tarjeta__titulo">Auriculares inalámbricos</h3>
+                                    <p class="tarjeta__estado">Buen estado</p>
+                                    <p class="tarjeta__precio">30,00 €</p>
+                                </div>
+                            </article>
+                            <article class="tarjeta">
+                                <div class="tarjeta__imagen">🧥</div>
+                                <div class="tarjeta__info">
+                                    <h3 class="tarjeta__titulo">Chaqueta vaquera</h3>
+                                    <p class="tarjeta__estado">Usado</p>
+                                    <p class="tarjeta__precio">20,00 €</p>
+                                </div>
+                            </article> -->
+                        </div>
                     </section>
                 </div>
             <?php endif; ?>

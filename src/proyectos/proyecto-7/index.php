@@ -1,5 +1,24 @@
 <?php
+    include_once "./php/funcions.php";
     include_once "./php/templates.php";
+    require_once "./php/db/config.php";
+
+    try {
+        $pdo = db();
+    } catch (PDOException $e){
+        die("Error de conexion - ". $e->getMessage());
+    }
+
+    $last4 = querys('last-4');
+
+    // echo $query;
+
+    $stmt = $pdo->prepare($last4);
+    $stmt->execute();
+    $prodLast4 = $stmt->fetchAll();
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -29,8 +48,35 @@
             <!-- ===== PRODUCTOS (de ejemplo) ===== -->
             <section class="productos">
                 <h2>Productos destacados</h2>
+
                 <div class="productos__grid">
-                    <article class="tarjeta">
+                    <?php
+                        foreach ($prodLast4 as $producto) {
+                            echo ('
+                                <a href="detalle_producto.php?id='.$producto["IdProducto"].'" class="tarjeta">
+                                    <div class="tarjeta__imagen">
+                                        <img src="'.$producto["ruta"].'" alt="'.$producto["Nombre"].'">
+                                    </div>
+                                    <div class="tarjeta__info">
+                                        <h3 class="tarjeta__titulo">'.$producto["Nombre"].'</h3>
+                                        <p class="tarjeta__estado">Como nuevo</p>
+                                        <p class="tarjeta__precio">'.$producto["Precio"].' €</p>
+                                    </div>
+                                </a>
+                            ');
+                        }
+                    ?>
+                    <!-- <article class="tarjeta">
+                        <div class="tarjeta__imagen">👟</div>
+                                        <h3 class="tarjeta__titulo">'.$producto["Nombre"].'</h3>
+                                        <p class="tarjeta__estado">Como nuevo</p>
+                                        <p class="tarjeta__precio">'.$producto["Precio"].' €</p>
+                                    </div>
+                                </article>
+                            ');
+                        }
+                    ?>
+                    <!-- <article class="tarjeta">
                         <div class="tarjeta__imagen">👟</div>
                         <div class="tarjeta__info">
                             <h3 class="tarjeta__titulo">Zapatillas deportivas</h3>
@@ -61,7 +107,7 @@
                             <p class="tarjeta__estado">Como nuevo</p>
                             <p class="tarjeta__precio">35,00 €</p>
                         </div>
-                    </article>
+                    </article> -->
                 </div>
             </section>
         </main>
