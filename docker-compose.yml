@@ -39,6 +39,19 @@ services:
       - "3307:3306"
     volumes:
       - db_resell_data:/var/lib/mysql
+  db_gastrocat:
+    image: mysql:8.0
+    container_name: gastro_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: gastrocat_db
+      MYSQL_USER: gastrocat_user
+      MYSQL_PASSWORD: passwd123
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3308:3308"
+    volumes:
+      - db_gastrocat_data:/var/lib/mysql
   adminer:
     image: adminer
     container_name: mop31_adminer
@@ -51,3 +64,4 @@ services:
 volumes:
   db_data:
   db_resell_data:
+  db_gastrocat_data:
