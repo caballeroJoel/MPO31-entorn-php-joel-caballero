@@ -1,78 +1,56 @@
 <?php
-    $temp=25;
+
+    // Lista cada subcarpeta de $ruta como tarjeta con enlaces a sus .php de primer nivel.
+    function listar($ruta) {
+        $carpetas = glob("$ruta/*", GLOB_ONLYDIR);
+        natsort($carpetas); // prac2 antes que prac10
+        foreach ($carpetas as $carpeta) {
+            echo '<li class="tarjeta"><h3>' . htmlspecialchars(basename($carpeta)) . '</h3><ul>';
+            $archivos = glob("$carpeta/*.php");
+            if (in_array("$carpeta/index.php", $archivos)) {
+                // index.php primero; array_unique quita el duplicado que queda más abajo
+                $archivos = array_unique(array_merge(["$carpeta/index.php"], $archivos));
+            }
+            foreach ($archivos as $archivo) {
+                $nombre = htmlspecialchars(basename($archivo));
+                echo "<li><a href=\"" . htmlspecialchars($archivo) . "\">$nombre</a></li>";
+            }
+            echo '</ul></li>';
+        }
+    }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Índice MPO31</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <?="<h1>Hola, buenas tardes</h1>";?>     
-        <h2>Estamos a <?=$temp?> grados</h2>   
+        <header>
+            <h1>Índice MPO31</h1>
+            <nav aria-label="Secciones">
+                <a href="#teoria">Teoría</a>
+                <a href="#practicas">Prácticas</a>
+                <a href="#proyectos">Proyectos</a>
+            </nav>
+        </header>
+        <main>
+            <section id="teoria" aria-labelledby="h-teoria">
+                <h2 id="h-teoria">Teoría</h2>
+                <ul class="rejilla"><?php listar('./teoria'); ?></ul>
+            </section>
 
-        <h3>Teroia:</h3>
-        <ul>
-            <?php
-                $ruta1='./teoria';
-                $cont=0;
-                $directorio = new DirectoryIterator($ruta1);
+            <section id="practicas" aria-labelledby="h-practicas">
+                <h2 id="h-practicas">Prácticas</h2>
+                <ul class="rejilla"><?php listar('./practicas'); ?></ul>
+            </section>
 
-                foreach ($directorio as $elemento) {
-                    $cont++;
-                    ?>
-                        <li>Sesion <?=$cont?>
-                            <ul>
-                                <li><a href="./teoria/sesion<?=$cont?>/">index.php</a></li>
-                            </ul>
-                        </li>
-                    <?php
-                }
-            ?>
-            <!-- <li>Sesion 2
-                <ul>
-                    <li><a href="./teoria/sesion2_25-09">hola.php</a></li>
-                </ul>
-            </li> -->
-        </ul>
-        
-        <h3>Practica:</h3>
-        <ul>
-            <li>Sesion 1
-                <ul>
-                    <li><a href="./practicas/prac1/hola.php">hola.php</a></li>
-                    <li><a href="./practicas/minireto1/">index.php</a></li>
-                </ul>
-            </li>
-            <li>Sesion 2
-                <ul>
-                    <li><a href="./practicas/prac2/index.php">index.php</a></li>
-                </ul>
-            </li>
-            <li>Sesion 3
-                <ul>
-                    <li><a href="./practicas/prac3/index.php">index.php</a></li>
-                </ul>
-            </li>
-        </ul>
-        
-        <h3>Proyectos:</h3>
-        <ul>
-            <li>Proyecto 2:
-                <ul>
-                    <li><a href="./proyectos/proyecto-2/">index.php</a></li>
-                </ul>
-            </li>
-            <li>Proyecto 3:
-                <ul>
-                    <li><a href="./proyectos/proyecto-3/">index.php</a></li>
-                </ul>
-            </li>
-        </ul>
-
+            <section id="proyectos" aria-labelledby="h-proyectos">
+                <h2 id="h-proyectos">Proyectos</h2>
+                <ul class="rejilla"><?php listar('./proyectos'); ?></ul>
+            </section>
+        </main>
     </body>
 </html>
-        
-
-
