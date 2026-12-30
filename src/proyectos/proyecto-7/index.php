@@ -42,7 +42,7 @@
             <section class="hero">
                 <h1>Dale una segunda vida a tus cosas</h1>
                 <p>Compra y vende productos de segunda mano de forma fácil y segura.</p>
-                <a href="#" class="btn btn--relleno">Empieza a vender</a>
+                <a href="./new_producto.php" class="btn btn--relleno">Empieza a vender</a>
             </section>
 
             <!-- ===== PRODUCTOS (de ejemplo) ===== -->

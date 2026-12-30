@@ -161,7 +161,9 @@
                         <?php if (($_SESSION["usuario"]["id"] ?? null) == $prod["IdUsuario"]): ?>
                         <div class="detalle__acciones">
                             <a href="./edit_producto.php?id=<?=$prod["IdProducto"]?>" class="detalle__accion" aria-label="Editar producto" title="Editar">&#9998;</a>
-                            <a href="./php/delete_prod.php?id=<?=$prod["IdProducto"]?>" class="detalle__accion detalle__accion--eliminar" aria-label="Eliminar producto" title="Eliminar">&#10005;</a>
+                            <form action="./php/delete_prod.php" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este anuncio?')">
+                                <button type="submit" name="id" value="<?= $prod["IdProducto"] ?>" class="detalle__accion detalle__accion--eliminar" aria-label="Eliminar producto" title="Eliminar">&#10005;</button>
+                            </form>
                         </div>
                         <?php endif; ?>
                     </section>

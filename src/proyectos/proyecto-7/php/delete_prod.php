@@ -4,10 +4,10 @@
     include_once __DIR__ . "/funcions.php";
 
     session_start();
-    $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $idUsuario = $_SESSION["usuario"]["id"] ?? null;
 
-    if($_SERVER["REQUEST_METHOD"]=="GET" && $id && $idUsuario) {
+    if($_SERVER["REQUEST_METHOD"]=="POST" && $id && $idUsuario) {
         try {
             $pdo = db();
         } catch (PDOException $e){
